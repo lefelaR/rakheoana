@@ -67,7 +67,17 @@ export default function DashboardLayout({
         <meta name="description" content="Dashboard" />
         <link rel="icon" href="/logo.ico" />
       </Head>
-      <Toaster position="bottom-left" reverseOrder={false} />
+      <Toaster
+        position="bottom-left"
+        reverseOrder={false}
+        toastOptions={{
+          style: {
+            background: "#171e2e",
+            color: "#f2f4f8",
+            border: "1px solid #2c3550",
+          },
+        }}
+      />
       {showOverlay ? <LoadingOverlay label={loadingLabel} /> : null}
       <div className={styles.shell} aria-hidden={showOverlay || undefined} aria-busy={showOverlay}>
         <DashboardSideNav groups={groups} pathname={pathname} />

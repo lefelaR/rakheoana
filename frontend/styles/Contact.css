@@ -1,8 +1,6 @@
-#contact-form {
-    input{
-        background-color: #fff;
-    }
-    textarea{
-        background-color: #fff;
-    }
+#contact-form input:not(.main-btn),
+#contact-form textarea {
+  background-color: #121826;
+  color: #e8ebf4;
+  border-color: #2c3550;
 }

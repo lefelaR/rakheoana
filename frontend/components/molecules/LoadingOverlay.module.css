@@ -7,13 +7,13 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background: #f7f8fb;
+  background: #0f1420;
 }
 
 .spinner {
   width: 2.75rem;
   height: 2.75rem;
-  border: 3px solid #eceef3;
+  border: 3px solid #2c3550;
   border-top-color: #754ef9;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -21,7 +21,7 @@
 
 .label {
   margin: 0;
-  color: #32333c;
+  color: #f2f4f8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.95rem;
 }

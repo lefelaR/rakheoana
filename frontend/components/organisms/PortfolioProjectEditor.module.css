@@ -1,9 +1,9 @@
 .card {
   padding: 1.15rem 1.2rem;
-  border: 1px solid #eceef3;
+  border: 1px solid #2c3550;
   border-radius: 0.85rem;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(50, 51, 60, 0.06);
+  background: #171e2e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .card + .card {
@@ -17,7 +17,7 @@
   max-height: 6rem;
   margin-bottom: 0.75rem;
   object-fit: contain;
-  background: #f7f8fb;
+  background: #121826;
   border-radius: 0.5rem;
 }
 
@@ -52,10 +52,10 @@
 .input {
   width: 100%;
   padding: 0.55rem 0.65rem;
-  border: 1px solid #eceef3;
+  border: 1px solid #2c3550;
   border-radius: 0.5rem;
-  background: #fff;
-  color: #32333c;
+  background: #121826;
+  color: #e8ebf4;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.9rem;
   line-height: 1.4;
@@ -109,19 +109,19 @@
 }
 
 .delete {
-  border: 1px solid #e7c7c7;
-  background: #fff;
-  color: #9b3d3d;
+  border: 1px solid #6b3a3a;
+  background: #2a1c1c;
+  color: #f0b4b4;
 }
 
 .delete:hover:not(:disabled) {
-  background: #fdf6f6;
+  background: #3a2424;
 }
 
 .cancel {
   border: 0;
   background: none;
-  color: #5c6178;
+  color: #b4bad0;
 }
 
 .confirm {
@@ -133,7 +133,7 @@
 
 .confirmText {
   margin: 0;
-  color: #5c6178;
+  color: #b4bad0;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.85rem;
   line-height: 1.4;

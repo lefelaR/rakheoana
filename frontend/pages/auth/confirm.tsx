@@ -47,7 +47,16 @@ const Confirm = () => {
 
   return (
     <>
-      <Toaster position="bottom-left" />
+      <Toaster
+        position="bottom-left"
+        toastOptions={{
+          style: {
+            background: "#171e2e",
+            color: "#f2f4f8",
+            border: "1px solid #2c3550",
+          },
+        }}
+      />
       <ConfirmCodeTemplate
         email={email}
         submitting={submitting}

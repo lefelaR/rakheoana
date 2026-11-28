@@ -15,9 +15,9 @@
 }
 
 .shell {
-  border: 1px solid #eceef3;
+  border: 1px solid #2c3550;
   border-radius: 0.5rem;
-  background: #fff;
+  background: #121826;
   overflow: hidden;
 }
 
@@ -35,8 +35,8 @@
   flex-wrap: wrap;
   gap: 0.2rem;
   padding: 0.35rem;
-  border-bottom: 1px solid #eceef3;
-  background: #f7f8fb;
+  border-bottom: 1px solid #2c3550;
+  background: #171e2e;
 }
 
 .tool {
@@ -48,13 +48,13 @@
   border: 0;
   border-radius: 0.35rem;
   background: transparent;
-  color: #5c6178;
+  color: #b4bad0;
   cursor: pointer;
 }
 
 .tool:hover:not(:disabled) {
-  background: #fff;
-  color: #32333c;
+  background: #1e2740;
+  color: #f2f4f8;
 }
 
 .tool:focus-visible {
@@ -68,7 +68,7 @@
 }
 
 .toolOn {
-  background: #f4f1fe;
+  background: rgba(117, 78, 249, 0.18);
   color: #754ef9;
 }
 
@@ -76,7 +76,7 @@
   min-height: 6.5rem;
   padding: 0.55rem 0.65rem;
   outline: none;
-  color: #32333c;
+  color: #e8ebf4;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -118,7 +118,7 @@
 
 .error {
   margin: 0.4rem 0 0;
-  color: #9b3d3d;
+  color: #f0a8a8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.8rem;
   line-height: 1.4;

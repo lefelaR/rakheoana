@@ -22,10 +22,10 @@
   gap: 0.35rem;
   min-height: 8.5rem;
   padding: 1rem;
-  border: 1.5px dashed #d5d8e4;
+  border: 1.5px dashed #2c3550;
   border-radius: 0.65rem;
-  background: #f7f8fb;
-  color: #5c6178;
+  background: #121826;
+  color: #b4bad0;
   text-align: center;
   cursor: pointer;
 }
@@ -33,7 +33,7 @@
 .drop:hover,
 .active {
   border-color: #754ef9;
-  background: #f4f1fe;
+  background: rgba(117, 78, 249, 0.18);
 }
 
 .drop:focus-within {
@@ -103,7 +103,7 @@
 
 .error {
   margin: 0.4rem 0 0;
-  color: #9b3d3d;
+  color: #f0a8a8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.8rem;
   line-height: 1.4;

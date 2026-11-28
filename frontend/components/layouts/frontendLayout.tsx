@@ -21,7 +21,17 @@ export default function Layout({ children }: any) {
       </Head>
       <>
         {" "}
-        <Toaster position="bottom-left" reverseOrder={false} />
+        <Toaster
+          position="bottom-left"
+          reverseOrder={false}
+          toastOptions={{
+            style: {
+              background: "#171e2e",
+              color: "#f2f4f8",
+              border: "1px solid #2c3550",
+            },
+          }}
+        />
       </>
       <Navbar />
       <div className={styles.container}>

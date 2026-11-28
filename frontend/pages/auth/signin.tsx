@@ -22,7 +22,16 @@ const Signin = () => {
   const {onUpdated: handleUserUpdate,currentUser,isLoading} = useUserContext();
   return (
     <>
-    <Toaster position="bottom-left" />
+    <Toaster
+      position="bottom-left"
+      toastOptions={{
+        style: {
+          background: "#171e2e",
+          color: "#f2f4f8",
+          border: "1px solid #2c3550",
+        },
+      }}
+    />
     <div className="d-flex align-items-center justify-content-center min-vh-100 px-3">
       <div className="col-lg-5 col-md-8 col-12" id="auth-left">
         <div className="card shadow p-5 sm-5 bg-white rounded ">

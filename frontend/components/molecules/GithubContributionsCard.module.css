@@ -2,10 +2,10 @@
   width: 100%;
   margin: 0 0 3rem;
   padding: 1.5rem 1.35rem 1.15rem;
-  background: #fff;
-  border: 1px solid #ece9f8;
+  background: #171e2e;
+  border: 1px solid #2c3550;
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(50, 51, 60, 0.06);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .header {
@@ -18,7 +18,7 @@
 
 .title {
   margin: 0;
-  color: #32333c;
+  color: #f2f4f8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 1.45rem;
   font-weight: 600;
@@ -27,7 +27,7 @@
 
 .summary {
   margin: 0.35rem 0 0;
-  color: #5c6178;
+  color: #b4bad0;
   font-size: 0.95rem;
 }
 
@@ -99,7 +99,7 @@
 
 .block:hover,
 .block[data-active="true"] {
-  outline: 1px solid #32333c;
+  outline: 1px solid #f2f4f8;
   outline-offset: 1px;
 }
 
@@ -174,19 +174,19 @@
 }
 
 .cell {
-  background: #ebedf0;
+  background: #1e2740;
 }
 
 .cell[data-level="1"] {
-  background: #d9cffc;
+  background: #3a2a72;
 }
 
 .cell[data-level="2"] {
-  background: #b39af8;
+  background: #5a3ec4;
 }
 
 .cell[data-level="3"] {
-  background: #8f68f6;
+  background: #7a5af0;
 }
 
 .cell[data-level="4"] {

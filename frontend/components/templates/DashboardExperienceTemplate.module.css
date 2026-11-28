@@ -17,7 +17,7 @@
 
 .title {
   margin: 0;
-  color: #32333c;
+  color: #f2f4f8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
@@ -28,7 +28,7 @@
   padding: 0.5rem 1rem;
   border: 1px solid #754ef9;
   border-radius: 0.5rem;
-  background: #f4f1fe;
+  background: rgba(117, 78, 249, 0.18);
   color: #754ef9;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.88rem;
@@ -37,7 +37,7 @@
 }
 
 .addButton:hover:not(:disabled) {
-  background: #ebe6fd;
+  background: rgba(117, 78, 249, 0.28);
 }
 
 .addButton:focus-visible {
@@ -52,7 +52,7 @@
 
 .lead {
   margin: 0;
-  color: #5c6178;
+  color: #b4bad0;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.95rem;
   line-height: 1.55;
@@ -68,10 +68,10 @@
 .notice {
   margin: 0.85rem 0 0;
   padding: 0.65rem 0.85rem;
-  border: 1px solid #f0d9a8;
+  border: 1px solid #6b5730;
   border-radius: 0.5rem;
-  background: #fff9ed;
-  color: #6b5730;
+  background: #2a2416;
+  color: #f3e0b8;
   font-family: Poppins, "Segoe UI", sans-serif;
   font-size: 0.875rem;
   line-height: 1.45;

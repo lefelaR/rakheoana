@@ -1,12 +1,12 @@
 .shell {
   min-height: 100vh;
-  background: #f7f8fb;
+  background: #0f1420;
 }
 
 .content {
   min-height: 100vh;
   padding: 4.5rem 1.25rem 2rem;
-  color: #32333c;
+  color: #f2f4f8;
 }
 
 @media (min-width: 768px) {

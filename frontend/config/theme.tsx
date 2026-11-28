@@ -27,21 +27,24 @@ const theme = createTheme({
         },
     },
     palette: {
+        mode: 'dark',
         primary: {
             main: '#f9be17',
         },
         secondary: {
-            main: 'rgba(0,0,0,0.6)',
+            main: '#b4bad0',
             contrastText: '#ffcc00',
         },
         error: {
             main: red.A400,
         },
         background: {
-            default: '#FFFFFF',
+            default: '#0f1420',
+            paper: '#171e2e',
         },
         text: {
-            primary: 'rgba(0,0,0,0.6)',
+            primary: '#f2f4f8',
+            secondary: '#b4bad0',
         },
     },
     spacing: 4,

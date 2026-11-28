@@ -5,6 +5,7 @@ import { AuthProvider } from "react-oidc-context";
 import "bootstrap/dist/css/bootstrap.css";
 import "../styles/style.css";
 import "../styles/Contact.css";
+import "../styles/dark-theme.css";
 import "animate.css";
 import { cognitoAuthConfig } from "../services/auth/cognitoAuthConfig";
 
