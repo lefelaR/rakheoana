@@ -1,7 +1,7 @@
 // import { Password } from '@mui/icons-material';
 import { CognitoUser, ICognitoUserPoolData, AuthenticationDetails } from 'amazon-cognito-identity-js';
 // import logger from "@services/logService";
-import UserPool from './userPool'
+import UserPool, { cognitoStorage } from './userPool'
 
 
 interface User {
@@ -14,7 +14,8 @@ const signUp = (props: User) => {
   
     const user = new CognitoUser({
         Username: props.email,
-        Pool: UserPool
+        Pool: UserPool,
+        Storage: cognitoStorage,
     });
 
     const authDetails = new AuthenticationDetails({
