@@ -9,6 +9,8 @@ import { Toaster } from "react-hot-toast";
 import DashboardSideNav, {
   type DashboardNavGroup,
 } from "@components/organisms/DashboardSideNav";
+import checkSession from "@services/auth/checkSession";
+import userSignOut from "@services/auth/userSignOut";
 import styles from "./dashboardLayout.module.css";
 
 const groups: DashboardNavGroup[] = [
@@ -51,14 +53,37 @@ export default function DashboardLayout({
   loading = false,
   loadingLabel = "Loading dashboard.",
 }: DashboardLayoutProps) {
-  const { pathname } = useRouter();
-  const [booting, setBooting] = useState(true);
+  const router = useRouter();
+  const { pathname } = router;
+  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    setBooting(false);
-  }, []);
+    let active = true;
 
-  const showOverlay = booting || loading;
+    checkSession()
+      .then(() => {
+        if (active) {
+          setAuthorized(true);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          router.replace("/auth/signin");
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  const logout = async () => {
+    await userSignOut();
+    router.replace("/auth/signin");
+  };
+
+  const showOverlay = !authorized || loading;
+  const overlayLabel = authorized ? loadingLabel : "Checking your session.";
 
   return (
     <>
@@ -78,9 +103,9 @@ export default function DashboardLayout({
           },
         }}
       />
-      {showOverlay ? <LoadingOverlay label={loadingLabel} /> : null}
+      {showOverlay ? <LoadingOverlay label={overlayLabel} /> : null}
       <div className={styles.shell} aria-hidden={showOverlay || undefined} aria-busy={showOverlay}>
-        <DashboardSideNav groups={groups} pathname={pathname} />
+        <DashboardSideNav groups={groups} pathname={pathname} onLogout={logout} />
         <div className={styles.content}>
           <Breadcrumbs items={breadcrumbItems(pathname)} />
           {children}

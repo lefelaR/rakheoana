@@ -1,13 +1,12 @@
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
-import User from "models/user.model";
-import axios from "axios";
-import { Formik, Form, Field, FieldAttributes, useField } from "formik";
+import React, { useEffect, useState } from "react";
+import { Formik, Form, Field } from "formik";
 import toast, { Toaster } from "react-hot-toast";
 import { useRouter } from "next/router";
 import userSignIn from "@services/auth/userSignIn";
-import useUserContext from 'hooks/useUser';
+import checkSession from "@services/auth/checkSession";
 import PasswordField from "@components/molecules/PasswordField";
+import LoadingOverlay from "@components/molecules/LoadingOverlay";
 import Icon from "@components/atoms/Icon";
 import { LuMail } from "react-icons/lu";
 
@@ -21,7 +20,32 @@ const signInFailureMessage = (error: { message?: string } | null) => {
 
 const Signin = () => {
   const router = useRouter();
-  const {onUpdated: handleUserUpdate,currentUser,isLoading} = useUserContext();
+  const [sessionChecked, setSessionChecked] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    checkSession()
+      .then(() => {
+        if (active) {
+          router.replace("/dashboard");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSessionChecked(true);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  if (!sessionChecked) {
+    return <LoadingOverlay label="Checking your session." />;
+  }
+
   return (
     <>
     <Toaster

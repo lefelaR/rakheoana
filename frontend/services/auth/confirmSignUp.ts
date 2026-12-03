@@ -1,10 +1,11 @@
 import { CognitoUser } from "amazon-cognito-identity-js";
-import UserPool from "./userPool";
+import UserPool, { cognitoStorage } from "./userPool";
 
 const userFor = (email: string) =>
   new CognitoUser({
     Username: email,
     Pool: UserPool,
+    Storage: cognitoStorage,
   });
 
 export const confirmSignUp = (email: string, code: string) => {

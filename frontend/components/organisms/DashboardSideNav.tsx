@@ -1,10 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { LuLogOut, LuMenu, LuX } from "react-icons/lu";
 import Icon from "@components/atoms/Icon";
 import DashboardNavLink from "@components/molecules/DashboardNavLink";
-import userSignOut from "@services/auth/userSignOut";
 import styles from "./DashboardSideNav.module.css";
 
 export type DashboardNavItem = {
@@ -21,6 +19,7 @@ export type DashboardNavGroup = {
 type DashboardSideNavProps = {
   groups: DashboardNavGroup[];
   pathname: string;
+  onLogout: () => void;
 };
 
 const isCurrent = (href: string, pathname: string) => {
@@ -31,15 +30,14 @@ const isCurrent = (href: string, pathname: string) => {
   return pathname === href || pathname.startsWith(`${href}/`);
 };
 
-const DashboardSideNav = ({ groups, pathname }: DashboardSideNavProps) => {
-  const router = useRouter();
+const DashboardSideNav = ({ groups, pathname, onLogout }: DashboardSideNavProps) => {
   const [open, setOpen] = useState(false);
 
   const close = () => setOpen(false);
 
-  const logout = async () => {
-    await userSignOut();
-    router.push("/");
+  const logout = () => {
+    close();
+    onLogout();
   };
 
   useEffect(() => {
@@ -115,7 +113,6 @@ const DashboardSideNav = ({ groups, pathname }: DashboardSideNavProps) => {
               label="Log out"
               icon={<Icon icon={LuLogOut} />}
               onAction={logout}
-              onNavigate={close}
             />
           </li>
         </ul>

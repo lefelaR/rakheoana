@@ -12,6 +12,9 @@ export const cognitoAuthConfig: AuthProviderProps = {
   redirect_uri: redirectUri,
   response_type: "code",
   scope: "openid email phone",
+  // Login keeps the Cognito user-pool session in local storage.
+  // Silent renew would recreate an OIDC user after logout.
+  automaticSilentRenew: false,
   onSigninCallback: () => {
     window.history.replaceState({}, document.title, window.location.pathname);
   },
