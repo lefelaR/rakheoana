@@ -6,7 +6,6 @@ html{
 @import url('default.css');
 @import url("https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800");
 @import url('magnific-popup.css');
-@import url('LineIcons.css');
 
 body {
  
@@ -792,6 +791,9 @@ filter: grayscale(0) !important;
       .header-social .header-social-icon ul li:first-child {
         margin-left: 0; }
       .header-social .header-social-icon ul li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         color: #ccc;
         font-size: 20px;
         width: 40px;
@@ -844,7 +846,9 @@ filter: grayscale(0) !important;
       .about-content ul li {
         width: 50%;
         float: left; } }
-.about-content .single-info .info-icon i {
+.about-content .single-info .info-icon {
+  display: inline-flex;
+  align-items: center;
   font-size: 16px;
   color: #754ef9; }
 .about-content .single-info .info-text {
@@ -1107,6 +1111,9 @@ filter: grayscale(0) !important;
           transition: all 0.3s ease-out 0s;
           opacity: 0; }
           .single-work .work-overlay .work-content ul li a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             width: 50px;
             height: 50px;
             line-height: 50px;
@@ -1315,8 +1322,11 @@ filter: grayscale(0) !important;
   @media (max-width: 767px) {
     .contact-box {
       padding: 30px 25px; } }
-  .contact-box .contact-icon i {
+  .contact-box .contact-icon {
+    display: flex;
+    justify-content: center;
     font-size: 48px;
+    line-height: 1;
     color: #754ef9; }
   .contact-box .contact-content {
     margin-top: 15px; }
@@ -1403,6 +1413,9 @@ p.form-message.success, p.form-message.error {
       .footer-content ul li {
         margin: 0 7px; } }
     .footer-content ul li a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 30px;
       width: 70px;
       height: 70px;

@@ -1,6 +1,9 @@
 import React from "react";
 import Image from 'next/image'
 import Link from "next/link";
+import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa6";
+import { LuLightbulb, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import Icon from "../components/atoms/Icon";
 import LazyLoad from "../components/molecules/LazyLoad";
 import Layout from "../components/layouts/frontendLayout";
 
@@ -42,15 +45,21 @@ export default function Home() {
             <div className="col-lg-12">
               <div className="header-social-icon">
                 <ul>
-                  <li><a href="https://twitter.com/r_lefela" target="_blank" rel="noreferrer">
-                    <i className="lni lni-twitter-original"></i>
-                  </a></li>
-                  <li><a href="https://github.com/" target="_blank" rel="noreferrer">
-                    <i className="lni lni-github-original"></i>
-                  </a></li>
-                  <li><a href="https://www.linkedin.com/feed/" target="_blank" rel="noreferrer">
-                    <i className="lni lni-linkedin-original"></i>
-                  </a></li>
+                  <li>
+                    <a href="https://twitter.com/r_lefela" target="_blank" rel="noreferrer" aria-label="Twitter">
+                      <Icon icon={FaTwitter} aria-hidden="true" />
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+                      <Icon icon={FaGithub} aria-hidden="true" />
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.linkedin.com/feed/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                      <Icon icon={FaLinkedin} aria-hidden="true" />
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -91,8 +100,9 @@ export default function Home() {
                     href="http://wikipedia.com"
                     target="_blank"
                     rel="noreferrer"
+                    aria-label="More about the Lefela legacy"
                   >
-                    <i className="lni-bulb x2"></i>
+                    <Icon icon={LuLightbulb} aria-hidden="true" />
                   </a>
                 </p>
               </div>
@@ -103,7 +113,7 @@ export default function Home() {
               <li>
                 <div className="single-info d-flex align-items-center">
                   <div className="info-icon">
-                    <i className="lni lni-envelope"></i>
+                    <Icon icon={LuMail} aria-hidden="true" />
                   </div>
                   <div className="info-text">
                     <p>
@@ -115,7 +125,7 @@ export default function Home() {
               <li>
                 <div className="single-info d-flex align-items-center">
                   <div className="info-icon">
-                    <i className="lni lni-phone"></i>
+                    <Icon icon={LuPhone} aria-hidden="true" />
                   </div>
                   <div className="info-text">
                     <p>
@@ -127,7 +137,7 @@ export default function Home() {
               <li>
                 <div className="single-info d-flex align-items-center">
                   <div className="info-icon">
-                    <i className="lni lni-map-marker"></i>
+                    <Icon icon={LuMapPin} aria-hidden="true" />
                   </div>
 
                   <div className="info-text">
