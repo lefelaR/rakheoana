@@ -1,4 +1,6 @@
 import React from "react";
+import { LuMail, LuMap, LuPhone } from "react-icons/lu";
+import Icon from "./Icon";
 
 const contactInformation = () => {
   return (
@@ -6,7 +8,7 @@ const contactInformation = () => {
       <div className="col-lg-4 col-md-6 col-sm-7">
         <div className="contact-box text-center mt-30">
           <div className="contact-icon">
-            <i className="lni lni-map"></i>
+            <Icon icon={LuMap} aria-hidden="true" />
           </div>
           <div className="contact-content">
             <h6 className="contact-title">Address</h6>
@@ -17,7 +19,7 @@ const contactInformation = () => {
       <div className="col-lg-4 col-md-6 col-sm-7">
         <div className="contact-box text-center mt-30">
           <div className="contact-icon">
-            <i className="lni lni-phone"></i>
+            <Icon icon={LuPhone} aria-hidden="true" />
           </div>
           <div className="contact-content">
             <h6 className="contact-title">Phone</h6>
@@ -29,7 +31,7 @@ const contactInformation = () => {
       <div className="col-lg-4 col-md-6 col-sm-7">
         <div className="contact-box text-center mt-30">
           <div className="contact-icon">
-            <i className="lni lni-envelope"></i>
+            <Icon icon={LuMail} aria-hidden="true" />
           </div>
           <div className="contact-content">
             <h6 className="contact-title">Email</h6>
