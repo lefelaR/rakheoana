@@ -27,11 +27,12 @@ export default function Home() {
               <div className="shadow-lg  bg-white rounded">
                 <Image
                   src="/images/Rakheoana-Profile.jpg"
-                  width={800}
-                  height={500}
+                  width={1172}
+                  height={1260}
                   alt="Rakheoana Lefela"
                   id="header-image"
                   priority
+                  style={{ width: "100%", height: "auto" }}
                 />
               </div>
             </div>
