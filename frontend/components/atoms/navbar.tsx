@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React from "react";
+import React, { type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
@@ -11,7 +11,11 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+type NavbarProps = {
+  authLink: ReactNode;
+};
+
+export default function Navbar({ authLink }: NavbarProps) {
   const { pathname } = useRouter();
   const itemClass = (href: string) =>
     pathname === href ? "nav-item active" : "nav-item";
@@ -62,9 +66,7 @@ export default function Navbar() {
                   <div className="collapse navbar-collapse">
                     <ul className="navbar-nav ml-auto">
                       <li className={itemClass("/auth/signin")}>
-                        <Link className="page-scroll" href="/auth/signin">
-                          <i className="lni lni-lock" aria-hidden="true" /> Login
-                        </Link>
+                        {authLink}
                       </li>
                     </ul>
                   </div>

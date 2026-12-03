@@ -3,10 +3,14 @@ import { Toaster } from "react-hot-toast";
 import Navbar from "../atoms/navbar";
 import Footer from "../atoms/footer";
 import LazyLoad from "../molecules/LazyLoad";
+import LoginLink from "../molecules/LoginLink";
+import useAuthenticated from "../../hooks/useAuthenticated";
 import Head from "next/head";
 import styles from "../../styles/Home.module.css";
 
 export default function Layout({ children }: any) {
+  const authenticated = useAuthenticated();
+
   return (
     <>
       <Head>
@@ -33,7 +37,7 @@ export default function Layout({ children }: any) {
           }}
         />
       </>
-      <Navbar />
+      <Navbar authLink={<LoginLink authenticated={authenticated} />} />
       <div className={styles.container}>
         <main className={styles.main}>{children}</main>
       </div>
