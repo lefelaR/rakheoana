@@ -8,6 +8,8 @@ import { useRouter } from "next/router";
 import userSignIn from "@services/auth/userSignIn";
 import useUserContext from 'hooks/useUser';
 import PasswordField from "@components/molecules/PasswordField";
+import Icon from "@components/atoms/Icon";
+import { LuMail } from "react-icons/lu";
 
 const signInFailureMessage = (error: { message?: string } | null) => {
   if (error?.message === "User is not confirmed") {
@@ -68,7 +70,7 @@ const Signin = () => {
                     autoComplete="email"
                   />
                   <div className="form-control-icon">
-                    <i className="bi bi-person"></i>
+                    <Icon icon={LuMail} aria-hidden="true" />
                   </div>
                 </div>
                 <div className="form-group mb-4">

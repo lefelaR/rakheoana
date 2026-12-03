@@ -41,6 +41,21 @@ body {
    box-shadow: 9px 2px 34px 0px rgba(0, 0, 0, 0.75);
    transition: all 0.6s ease-out 0s;
    }
-   i .lni .lni-lock-alt:hover{
-   animation: bounce;
-   }
+.nav-lock {
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+}
+
+.form-group.has-icon-left .form-control {
+  padding-left: 2.75rem;
+}
+
+.form-control-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  display: inline-flex;
+  color: #8f97b2;
+  pointer-events: none;
+  transform: translateY(-50%);
+}

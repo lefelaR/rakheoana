@@ -7,6 +7,8 @@ import Yup from "yup";
 import signUp from "../../services/auth/userSignUp";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
+import { LuLock, LuMail, LuUser } from "react-icons/lu";
+import Icon from "../../components/atoms/Icon";
 
 
 // const SignupSchema = Yup.object().shape({
@@ -86,7 +88,7 @@ const Signup = () => {
                       autoComplete="given-name"
                     />
                     <div className="form-control-icon">
-                      <i className="bi bi-person"></i>
+                      <Icon icon={LuUser} aria-hidden="true" />
                     </div>
                   </div>
                   <div className="form-group position-relative has-icon-left mb-4">
@@ -98,7 +100,7 @@ const Signup = () => {
                       autoComplete="family-name"
                     />
                     <div className="form-control-icon">
-                      <i className="bi bi-person"></i>
+                      <Icon icon={LuUser} aria-hidden="true" />
                     </div>
                   </div>
                   <div className="form-group position-relative has-icon-left mb-4">
@@ -110,7 +112,7 @@ const Signup = () => {
                       autoComplete="email"
                     />
                     <div className="form-control-icon">
-                      <i className="bi bi-person"></i>
+                      <Icon icon={LuMail} aria-hidden="true" />
                     </div>
                   </div>
                   <div className="form-group position-relative has-icon-left mb-4">
@@ -122,7 +124,7 @@ const Signup = () => {
                       autoComplete="new-password"
                     />
                     <div className="form-control-icon">
-                      <i className="bi bi-shield-lock"></i>
+                      <Icon icon={LuLock} aria-hidden="true" />
                     </div>
                   </div>
                   <div className="form-group position-relative has-icon-left mb-4">
@@ -134,7 +136,7 @@ const Signup = () => {
                       autoComplete="new-password"
                     />
                     <div className="form-control-icon">
-                      <i className="bi bi-shield-lock"></i>
+                      <Icon icon={LuLock} aria-hidden="true" />
                     </div>
                   </div>
                  

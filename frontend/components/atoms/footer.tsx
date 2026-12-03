@@ -1,5 +1,7 @@
 
 import React, { type CSSProperties } from "react";
+import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa6";
+import Icon from "./Icon";
 
 type FooterProps = {
   className?: string;
@@ -27,18 +29,21 @@ export default function Footer({ className, style }: FooterProps) {
                                     </a>
 
                                     <ul>
-                                        <li><a href="https://twitter.com/r_lefela" target="_blank" rel="noreferrer">
-                                            <i className="lni lni-twitter-original"></i>
-
-                                        </a></li>
-
-                                        <li><a href="https://github.com/" target="_blank" rel="noreferrer">
-                                            <i className="lni lni-github-original"></i>
-                                        </a></li>
-
-                                        <li><a href="https://www.linkedin.com/feed/" target="_blank" rel="noreferrer">
-                                            <i className="lni lni-linkedin-original"></i>
-                                        </a></li>
+                                        <li>
+                                          <a href="https://twitter.com/r_lefela" target="_blank" rel="noreferrer" aria-label="Twitter">
+                                            <Icon icon={FaTwitter} aria-hidden="true" />
+                                          </a>
+                                        </li>
+                                        <li>
+                                          <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+                                            <Icon icon={FaGithub} aria-hidden="true" />
+                                          </a>
+                                        </li>
+                                        <li>
+                                          <a href="https://www.linkedin.com/feed/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                                            <Icon icon={FaLinkedin} aria-hidden="true" />
+                                          </a>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>

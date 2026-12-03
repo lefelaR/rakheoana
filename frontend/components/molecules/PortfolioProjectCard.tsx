@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { LuLink, LuPlus } from "react-icons/lu";
+import Icon from "@components/atoms/Icon";
 import type { PortfolioProject } from "@services/portfolioService";
 
 type PortfolioProjectCardProps = {
@@ -28,7 +30,7 @@ const PortfolioProjectCard = ({ project, className, style }: PortfolioProjectCar
             {project.image ? (
               <li>
                 <a className="image-popup" href={project.image}>
-                  <i className="lni lni-plus"></i>
+                  <Icon icon={LuPlus} aria-hidden="true" />
                   <span className="visually-hidden">View {project.title}</span>
                 </a>
               </li>
@@ -36,7 +38,7 @@ const PortfolioProjectCard = ({ project, className, style }: PortfolioProjectCar
             {project.url ? (
               <li>
                 <a href={project.url} target="_blank" rel="noreferrer">
-                  <i className="lni lni-link"></i>
+                  <Icon icon={LuLink} aria-hidden="true" />
                   <span className="visually-hidden">Open {project.title}</span>
                 </a>
               </li>

@@ -2,6 +2,8 @@ import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { LuLock } from "react-icons/lu";
+import Icon from "./Icon";
 
 const links = [
   { href: "/", label: "Home" },
@@ -63,7 +65,8 @@ export default function Navbar() {
                     <ul className="navbar-nav ml-auto">
                       <li className={itemClass("/auth/signin")}>
                         <Link className="page-scroll" href="/auth/signin">
-                          <i className="lni lni-lock" aria-hidden="true" /> Login
+                          <Icon className="nav-lock" icon={LuLock} aria-hidden="true" />
+                          Login
                         </Link>
                       </li>
                     </ul>

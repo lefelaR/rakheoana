@@ -1,4 +1,6 @@
 import { FormEvent, useState } from "react";
+import { LuShield } from "react-icons/lu";
+import Icon from "../atoms/Icon";
 
 type ConfirmCodeFormProps = {
   submitting: boolean;
@@ -33,7 +35,7 @@ const ConfirmCodeForm = ({
           required
         />
         <div className="form-control-icon">
-          <i className="bi bi-shield-lock"></i>
+          <Icon icon={LuShield} aria-hidden="true" />
         </div>
       </div>
       <input
