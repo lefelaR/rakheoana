@@ -529,9 +529,9 @@ filter: grayscale(0) !important;
     @media only screen and (min-width: 768px) and (max-width: 991px) {
       .navigation .navbar .navbar-collapse {
         position: absolute;
-        top: 158%;
-        left: 0;
-        width: 100%;
+        top: 100%;
+        left: calc(50% - 50vw);
+        width: 100vw;
         background-color: #fff;
         z-index: 99;
         -webkit-box-shadow: 0px 10px 15px 0px rgba(134, 134, 134, 0.15);
@@ -541,9 +541,9 @@ filter: grayscale(0) !important;
     @media (max-width: 767px) {
       .navigation .navbar .navbar-collapse {
         position: absolute;
-        top: 158%;
-        left: 0;
-        width: 100%;
+        top: 100%;
+        left: calc(50% - 50vw);
+        width: 100vw;
         background-color: #fff;
         z-index: 99;
         -webkit-box-shadow: 0px 10px 15px 0px rgba(134, 134, 134, 0.15);
