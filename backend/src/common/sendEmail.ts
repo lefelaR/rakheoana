@@ -1,30 +1,33 @@
-import { SendEmailCommand, SESClient } from "@aws-sdk/client-ses";
+import { SendEmailCommand, SendEmailCommandInput, SESClient } from "@aws-sdk/client-ses";
+import { region } from "@services/awsService";
 
-const ses = new SESClient({ region: "eu-central-1" });
+const ses = new SESClient({ region: region() });
+
+export type SendEmailOptions = {
+	replyTo?: string;
+};
 
 export const sendEmail = async (
 	to: string,
 	from: string,
 	subject: string,
-	text: string
+	text: string,
+	options?: SendEmailOptions
 ) => {
-	const params = {
+	const replyTo = options?.replyTo?.trim();
+	const input: SendEmailCommandInput = {
 		Destination: {
-			ToAddresses: [`${to}`],
+			ToAddresses: [to],
 		},
 		Message: {
 			Body: {
-				Text: { Data: `${text}` },
+				Text: { Data: text, Charset: "UTF-8" },
 			},
-			Subject: { Data: `${subject}` },
+			Subject: { Data: subject, Charset: "UTF-8" },
 		},
-		Source: `${from}`,
+		Source: from,
+		...(replyTo ? { ReplyToAddresses: [replyTo] } : {}),
 	};
 
-	try {
-		return await ses.send(new SendEmailCommand(params));
-	} catch (res) {
-		console.log(res);
-		return (res as Error).message;
-	}
+	return ses.send(new SendEmailCommand(input));
 };
