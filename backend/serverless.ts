@@ -3,6 +3,7 @@ import dynamoDbTables from "./resources/dynamodb-tables";
 import * as skillFunctions from "@functions/skills";
 import * as experienceFunctions from "@functions/experience";
 import * as portfolioFunctions from "@functions/portfolio";
+import * as contactFunctions from "@functions/contact";
 
 // @serverless/typescript still types runtime as nodejs14.x and older.
 type ServiceConfig = Omit<AWS, "provider"> & {
@@ -81,6 +82,7 @@ const serverlessConfiguration: ServiceConfig = {
       PORTFOLIO_TABLE: "${self:service}-${self:provider.stage}-portfolio",
       REGION: "${self:provider.region}",
       STAGE: "${self:provider.stage}",
+      CONTACT_EMAIL: "rakgew@gmail.com",
     },
     deploymentBucket: {
       name: "portfolio-website-backend-dev",
@@ -155,6 +157,7 @@ const serverlessConfiguration: ServiceConfig = {
     ...skillFunctions,
     ...experienceFunctions,
     ...portfolioFunctions,
+    ...contactFunctions,
   },
 
   resources: {

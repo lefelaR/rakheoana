@@ -1,27 +1,61 @@
-import { ImageError } from "next/dist/server/image-optimizer";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import ContactInformation from "components/atoms/contactInformation";
 import LazyLoad from "components/molecules/LazyLoad";
 import Layout from "components/layouts/frontendLayout";
 import Email from "models/email.model";
 import { sendEmail } from "services/mailServices";
 
+type FormStatus = {
+  type: "success" | "error";
+  text: string;
+};
 
 const Contact = () => {
-  const [item, setItem] = useState<Email | any>({});
-  const handleChange = (event: any) => {
-    const { target: input } = event;
-    const tmpItem = { ...item };
-    tmpItem[input.name] = input.value;
-    setItem(tmpItem);
+  const [item, setItem] = useState<Email>(() => new Email());
+  const [status, setStatus] = useState<FormStatus | null>(null);
+  const [sending, setSending] = useState(false);
+
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = event.target;
+    setItem((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = async (event: any) => {
-    console.log(item);
-    await sendEmail("rakgew@gmail.com", "rakgew@hotmail.com", "example email", "this is going toi be sweet once it works")
-    .then((res:any)=>{
-      console.log(res);
-    }).catch((error:any)=>console.log(error.message))
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) {
+      return;
+    }
+
+    const name = item.name?.trim() ?? "";
+    const email = item.email?.trim() ?? "";
+    const message = item.message?.trim() ?? "";
+    if (!name || !email || !message) {
+      setStatus({ type: "error", text: "Name, email, and a message are required." });
+      return;
+    }
+
+    setSending(true);
+    setStatus(null);
+    try {
+      await sendEmail({ name, email, message });
+      setItem(new Email());
+      setStatus({
+        type: "success",
+        text: "Message sent. A confirmation is on its way to your inbox.",
+      });
+    } catch (error) {
+      setStatus({
+        type: "error",
+        text:
+          error instanceof Error
+            ? error.message
+            : "The message could not be sent. Try again in a moment.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -45,8 +79,11 @@ const Contact = () => {
                     type="text"
                     name="name"
                     placeholder="Name"
+                    aria-label="Name"
                     value={item.name}
                     onChange={handleChange}
+                    required
+                    disabled={sending}
                   />
                 </div>
 
@@ -55,8 +92,11 @@ const Contact = () => {
                     type="email"
                     name="email"
                     placeholder="Email"
+                    aria-label="Email"
                     value={item.email}
                     onChange={handleChange}
+                    required
+                    disabled={sending}
                   />
                 </div>
                 <div className="single-form">
@@ -65,17 +105,27 @@ const Contact = () => {
                     name="message"
                     rows={4}
                     cols={50}
+                    placeholder="Message"
+                    aria-label="Message"
                     value={item.message}
                     onChange={handleChange}
+                    required
+                    disabled={sending}
                   ></textarea>
                 </div>
-                <p className="form-message"></p>
+                <p
+                  className={status ? `form-message ${status.type}` : "form-message"}
+                  role="status"
+                >
+                  {status?.text ?? ""}
+                </p>
                 <div className="single-form">
                   <input
                     className="main-btn"
                     type="submit"
                     name="submit"
-                    value="Send Message"
+                    value={sending ? "Sending..." : "Send Message"}
+                    disabled={sending}
                   />
                 </div>
               </form>

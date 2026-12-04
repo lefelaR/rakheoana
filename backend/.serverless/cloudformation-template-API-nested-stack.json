@@ -109,6 +109,19 @@
         "Policy": ""
       },
       "DependsOn": []
+    },
+    "ApiGatewayResourceApiContact": {
+      "Type": "AWS::ApiGateway::Resource",
+      "Properties": {
+        "ParentId": {
+          "Ref": "ApiGatewayResourceApi"
+        },
+        "PathPart": "contact",
+        "RestApiId": {
+          "Ref": "ApiGatewayRestApi"
+        }
+      },
+      "DependsOn": []
     }
   },
   "Outputs": {
@@ -145,6 +158,11 @@
     "ApiGatewayResourceApiPortfolioIdVar": {
       "Value": {
         "Ref": "ApiGatewayResourceApiPortfolioIdVar"
+      }
+    },
+    "ApiGatewayResourceApiContact": {
+      "Value": {
+        "Ref": "ApiGatewayResourceApiContact"
       }
     }
   }
